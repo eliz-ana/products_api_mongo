@@ -1,0 +1,82 @@
+# 📦 Products API - MongoDB + Express
+
+API RESTful para gestión de productos con filtros avanzados, paginación y ordenamiento, conectada a **MongoDB Atlas** usando **Mongoose**.
+
+## 🚀 Características
+
+- CRUD completo de productos (Create, Read, Update, Delete).
+- Filtros por categoría, rango de precios y stock.
+- Paginación y ordenamiento dinámico.
+- Búsqueda por texto usando índices (`name`, `description`).
+- Manejo centralizado de errores.
+- Configuración mediante variables de entorno.
+- Soporte CORS para integrar con frontend.
+
+---
+
+## 📂 Estructura del proyecto
+
+src/
+config/ # Configuración de base de datos
+controllers/ # Lógica de cada endpoint
+models/ # Esquemas de Mongoose
+routes/ # Definición de endpoints
+middlewares/ # Middlewares globales (errores, etc.)
+utils/ # Funciones auxiliares
+
+---
+
+**📡 Endpoints principales**
+GET /api/products
+Lista productos con filtros y paginación.
+
+Query params disponibles:
+page (default: 1)
+limit (default: 10)
+category
+minPrice
+maxPrice
+inStock (true o false)
+sort (ej: price:asc,createdAt:desc)
+q (búsqueda por texto)
+
+**Ejemplo:**
+
+GET /api/products?page=1&limit=5&category=ropa&minPrice=100&sort=price:asc
+GET /api/products/:id
+Obtiene un producto por su ID.
+
+POST /api/products
+Crea un nuevo producto.
+
+{
+"name": "Camisa Oxford",
+"price": 199.99,
+"category": "ropa",
+"description": "Camisa manga larga",
+"stock": 25
+}
+PUT /api/products/:id
+Actualiza un producto existente.
+
+{
+"price": 179.99,
+"stock": 40
+}
+DELETE /api/products/:id
+Elimina un producto por su ID.
+
+**🛠 Tecnologías usadas**
+Node.js
+
+Express
+
+MongoDB Atlas
+
+Mongoose
+
+dotenv
+
+morgan
+
+cors
